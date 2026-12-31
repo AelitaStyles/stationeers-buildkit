@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Copyright (c) 2026 Aelita Styles
+  SPDX-License-Identifier: MIT
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+	<Import Project="../../stationeers-testkit/StationeersTestKit.props" />
+
+	<ItemGroup>
+		<Compile Include="../DocGenerator/DocModels.cs" Link="Source/DocModels.cs" />
+		<Compile Include="../DocGenerator/XmlDocFormatter.cs" Link="Source/XmlDocFormatter.cs" />
+		<Compile Include="../DocGenerator/CSharpMemberAnalyzer.cs" Link="Source/CSharpMemberAnalyzer.cs" />
+		<Compile Include="../DocGenerator/CSharpDocParser.cs" Link="Source/CSharpDocParser.cs" />
+		<Compile Include="../DocGenerator/PropsMetadataReader.cs" Link="Source/PropsMetadataReader.cs" />
+		<Compile Include="../DocGenerator/KitMetadataReader.cs" Link="Source/KitMetadataReader.cs" />
+		<Compile Include="../DocGenerator/MarkdownLiteRenderer.cs" Link="Source/MarkdownLiteRenderer.cs" />
+		<Compile Include="../DocGenerator/HtmlDocRenderer.cs" Link="Source/HtmlDocRenderer.cs" />
+	</ItemGroup>
+</Project>

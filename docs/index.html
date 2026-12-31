@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Overview | Stationeers BuildKit</title>
+	<meta name="description" content="Shared build, static-analysis, version-generation, asset-conversion, and deployment infrastructure for Stationeers BepInEx / StationeersLaunchPad mods and *kit libraries.">
+	<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="site-brand" href="./index.html">Stationeers BuildKit</a>
+			<nav class="primary-nav" aria-label="Primary">
+				<ul>
+					<li><a href="./index.html" aria-current="page">Overview</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+	<main class="page-layout">
+		<aside class="page-toc" aria-label="On this page">
+			<p class="page-toc-title">On this page</p>
+			<ul>
+				<li><a href="#msbuild-options">MSBuild options</a></li>
+				<li><a href="#contents">Contents</a></li>
+				<li><a href="#usage">Usage</a></li>
+			</ul>
+		</aside>
+		<div class="page-content">
+			<section class="page-intro">
+				<h1 id="main-content" tabindex="-1">Stationeers BuildKit</h1>
+				<p class="lead">Shared build, static-analysis, version-generation, asset-conversion, and deployment infrastructure for Stationeers BepInEx / StationeersLaunchPad mods and <code>*kit</code> libraries.</p>
+			</section>
+			<section>
+				<h2 id="msbuild-options">MSBuild options</h2>
+				<div tabindex="0" role="region" aria-labelledby="props-caption" class="table-wrapper">
+					<table>
+						<caption id="props-caption">MSBuild properties for Stationeers BuildKit</caption>
+						<thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
+						<tbody>
+							<tr>
+								<td data-label="Property"><code>StationeersDllDir</code></td>
+								<td data-label="Default"><code>$(StationeersDirectory)</code></td>
+								<td data-label="Notes">Default property declared in StationeersBuildKit.Mod.props.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+			<section>
+				<h2 id="contents">Contents</h2>
+				<ul>
+					<li><code>StationeersBuildKit.Analyzers.props</code> and <code>StationeersBuildKit.globalconfig</code>: Unified Roslyn <code>.NET</code> analyzers, <code>SonarAnalyzer.CSharp</code>, <code>CodeMetricsConfig.txt</code> (<code>CA1502: 15</code>, <code>CA1505: 20</code>, <code>CA1506: 30</code>), and global error severities imported by every mod and kit <code>Directory.Build.props</code>.</li>
+					<li><code>StationeersBuildKit.Mod.props</code>: Unified <code>net48</code> Stationeers mod target, Steam installation discovery, <code>Krafs.Publicizer</code> setup, game/LaunchPadBooster assembly references, and <code>GenerateVersion</code> target.</li>
+					<li><code>VersionGenerator/</code>: Single canonical build-time <code>VersionInfo.g.cs</code> generator driven by <code>git describe --tags --dirty --always</code>.</li>
+					<li><code>DocGenerator/</code>: Zero-dependency <code>.NET 10</code> static HTML documentation generator that parses source XML comments, <code>.props</code> options, and <code>README.md</code> into accessible GitHub Pages <code>docs/</code> sites (<code>dotnet run --project DocGenerator/DocGenerator.csproj -- --all ..</code>).</li>
+					<li><code>Assets/build_assets.py</code>: Embedded <code>.glb</code>, <code>.dds.gz</code>, and <code>.wav</code> asset pipeline.</li>
+					<li><code>Unity/dump_assets.py</code> and <code>Unity/build_blend.py</code>: Game asset extraction and Blender reconstruction utilities.</li>
+					<li><code>build.sh</code>: Canonical build, test, asset-conversion, and atomic mod deployment script (auto-copying any <code>Assets/Native/**/LICENSE*.txt</code> notices and supporting optional <code>build.hooks.sh</code>).</li>
+				</ul>
+				<h2 id="usage">Usage</h2>
+				<p>In a mod or kit <code>Directory.Build.props</code>:</p>
+<pre><code>&lt;Project&gt;
+	&lt;PropertyGroup&gt;
+		&lt;StationeersBuildKitDir Condition=&quot;&#39;$(StationeersBuildKitDir)&#39; == &#39;&#39;&quot;&gt;$(MSBuildThisFileDirectory)../stationeers-buildkit&lt;/StationeersBuildKitDir&gt;
+	&lt;/PropertyGroup&gt;
+	&lt;Import Project=&quot;$(StationeersBuildKitDir)/StationeersBuildKit.Analyzers.props&quot; /&gt;
+&lt;/Project&gt;
+</code></pre>
+				<p>In a mod <code>.csproj</code>:</p>
+<pre><code>&lt;PropertyGroup&gt;
+	&lt;StationeersBuildKitDir Condition=&quot;&#39;$(StationeersBuildKitDir)&#39; == &#39;&#39;&quot;&gt;../stationeers-buildkit&lt;/StationeersBuildKitDir&gt;
+&lt;/PropertyGroup&gt;
+&lt;Import Project=&quot;$(StationeersBuildKitDir)/StationeersBuildKit.Mod.props&quot; /&gt;
+</code></pre>
+			</section>
+		</div>
+	</main>
+	<footer class="site-footer">
+		<div class="footer-inner">
+			<p>Stationeers BuildKit &middot; MIT Licence &middot; Generated from source XML comments.</p>
+		</div>
+	</footer>
+	<script src="./search-index.js"></script>
+	<script src="./search.js"></script>
+</body>
+</html>
